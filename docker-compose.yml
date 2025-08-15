@@ -1,0 +1,13 @@
+services:
+  mobility:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../backend:/app/backend
+      - ../frontend:/app/frontend
+    environment:
+      - APP_ENV=dev
+      - DATABASE_URL=sqlite:///./mobility.sqlite3
